@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <title>Chapterly — Your reading life</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:opsz,wght@5..120,600;5..120,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="auth-shell" id="auth-shell" aria-labelledby="auth-heading">
+      <div class="auth-showcase">
+        <a class="brand auth-brand" href="#" aria-label="Chapterly"><span class="brand-mark">C.</span><span>Chapterly</span></a>
+        <div class="auth-copy">
+          <p class="eyebrow">A QUIETER KIND OF SOCIAL</p>
+          <h1>Your reading life,<br /><i>remembered.</i></h1>
+          <p>Keep every shelf, thought, and reading goal in a private library that follows your profile.</p>
+        </div>
+        <div class="auth-shelf" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="auth-footnote">Private to this browser · No credit card required</p>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-form-wrap">
+          <p class="eyebrow">YOUR PERSONAL LIBRARY</p>
+          <div class="auth-heading"><h2 id="auth-heading">Welcome back</h2><p id="auth-subheading">Sign in to pick up where you left off.</p></div>
+          <div class="auth-tabs" role="tablist"><button class="active" data-auth-mode="login" type="button" role="tab">Sign in</button><button data-auth-mode="signup" type="button" role="tab">Create profile</button></div>
+          <p class="auth-message" id="auth-message" aria-live="polite"></p>
+          <form class="auth-form active" id="login-form">
+            <label>Email address<input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+            <label>Password<input id="login-password" type="password" autocomplete="current-password" placeholder="Your password" required /></label>
+            <button class="solid-button wide auth-submit" type="submit">Sign in to Chapterly <span>→</span></button>
+            <p class="auth-switch">New here? <button data-auth-mode="signup" type="button">Create your profile</button></p>
+          </form>
+          <form class="auth-form" id="signup-form">
+            <label>Your name<input id="signup-name" type="text" autocomplete="name" placeholder="What should we call you?" required /></label>
+            <label>Email address<input id="signup-email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+            <label>Password<input id="signup-password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required /></label>
+            <label>Confirm password<input id="signup-confirm" type="password" autocomplete="new-password" placeholder="One more time" required /></label>
+            <button class="solid-button wide auth-submit" type="submit">Create my library <span>→</span></button>
+            <p class="auth-switch">Already have a profile? <button data-auth-mode="login" type="button">Sign in</button></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-shell" id="app-shell" hidden>
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Chapterly home">
+          <span class="brand-mark">C.</span>
+          <span>Chapterly</span>
+        </a>
+
+        <button class="add-button" id="open-add" type="button"><span>+</span> Add a book <kbd>⌘ K</kbd></button>
+
+        <nav class="primary-nav" id="primary-nav">
+          <a class="nav-link active" href="#home" data-view="home"><span class="nav-icon">⌂</span> Home</a>
+          <a class="nav-link" href="#backlog" data-view="backlog"><span class="nav-icon">▤</span> My backlog <em id="backlog-count">0</em></a>
+          <a class="nav-link" href="#reading" data-view="reading"><span class="nav-icon">▯</span> Currently reading <em id="reading-count">0</em></a>
+          <a class="nav-link" href="#read" data-view="read"><span class="nav-icon">✓</span> Read <em id="read-count">0</em></a>
+          <a class="nav-link" href="#stats" data-view="stats"><span class="nav-icon">◔</span> Statistics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="profile-card" id="open-settings" type="button">
+            <span class="avatar" id="profile-avatar">R</span><span><strong id="profile-name">Your library</strong><small id="profile-email">Reading goals & preferences</small></span><span class="chevron">›</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" type="button">☰</button>
+          <div class="crumb" id="page-kicker">Your reading life</div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="theme-toggle" aria-label="Toggle dark mode" type="button">◐</button>
+            <button class="icon-button notification" aria-label="Notifications" type="button">⌁</button>
+          </div>
+        </header>
+
+        <section class="view active" data-page="home">
+          <div class="hero-row">
+            <div>
+              <p class="eyebrow">FRIDAY, AUGUST 15</p>
+              <h1>Good afternoon,<br /><i id="greeting-name">reader</i><span class="greeting-dot">.</span></h1>
+              <p class="lede">Your next great idea is waiting on a shelf.</p>
+            </div>
+            <button class="outline-button" id="quick-add" type="button">＋ Add to library</button>
+          </div>
+
+          <div class="stat-grid" id="home-stats"></div>
+
+          <section class="dashboard-section" id="currently-reading-section">
+            <div class="section-heading"><div><p class="eyebrow">IN PROGRESS</p><h2>Currently reading</h2></div><a href="#reading" class="text-link">View all <span>→</span></a></div>
+            <div class="current-shelf" id="current-shelf"></div>
+          </section>
+
+          <section class="dashboard-section two-column">
+            <div class="recent-wrap">
+              <div class="section-heading"><div><p class="eyebrow">SHELF LIFE</p><h2>Recently added</h2></div><a href="#backlog" class="text-link">See backlog <span>→</span></a></div>
+              <div class="compact-book-list" id="recent-list"></div>
+            </div>
+            <div class="goal-card" id="goal-card"></div>
+          </section>
+        </section>
+
+        <section class="view" data-page="backlog">
+          <div class="page-heading"><div><p class="eyebrow">YOUR TO-BE-READ PILE</p><h1>My backlog</h1><p class="lede">Every unread possibility, in one considered place.</p></div><button class="outline-button view-add" type="button">＋ Add a book</button></div>
+          <div class="toolbar"><label class="search-field"><span>⌕</span><input id="library-search" type="search" placeholder="Search your library" /></label><div class="select-wrap"><label for="backlog-sort" class="sr-only">Sort books</label><select id="backlog-sort"><option value="recent">Recently added</option><option value="priority">Priority</option><option value="title">Title A–Z</option><option value="author">Author A–Z</option><option value="pages">Page count</option></select></div><button class="filter-button" id="backlog-filter" type="button">☷ Filters</button></div>
+          <div class="filter-row hidden" id="filter-row"><span>Priority</span><button data-priority-filter="all" class="chip active">All</button><button data-priority-filter="high" class="chip">High</button><button data-priority-filter="medium" class="chip">Medium</button><button data-priority-filter="low" class="chip">Low</button></div>
+          <div class="book-grid" id="backlog-grid"></div>
+        </section>
+
+        <section class="view" data-page="reading">
+          <div class="page-heading"><div><p class="eyebrow">OPEN CHAPTERS</p><h1>Currently reading</h1><p class="lede">Small steps through stories, ideas, and worlds.</p></div><button class="outline-button view-add" type="button">＋ Add a book</button></div>
+          <div class="reading-grid" id="reading-grid"></div>
+        </section>
+
+        <section class="view" data-page="read">
+          <div class="page-heading"><div><p class="eyebrow">YOUR FINISHED SHELF</p><h1>Read books</h1><p class="lede">A record of the ideas you’ve made your own.</p></div><button class="outline-button view-add" type="button">＋ Add a book</button></div>
+          <div class="toolbar"><label class="search-field"><span>⌕</span><input id="read-search" type="search" placeholder="Search completed books" /></label><div class="select-wrap"><select id="read-sort" aria-label="Sort completed books"><option value="recent">Recently completed</option><option value="rating">Highest rated</option><option value="title">Title A–Z</option></select></div></div>
+          <div class="book-grid" id="read-grid"></div>
+        </section>
+
+        <section class="view" data-page="stats">
+          <div class="page-heading"><div><p class="eyebrow">READING RECAP</p><h1>By the numbers</h1><p class="lede">A little perspective on the pages you make time for.</p></div></div>
+          <div class="stats-overview" id="stats-overview"></div>
+          <div class="charts-layout">
+            <article class="chart-card span-two"><div class="card-heading"><div><p class="eyebrow">THIS YEAR</p><h3>Books read by month</h3></div><span class="chart-total" id="chart-total"></span></div><div class="bar-chart" id="monthly-chart"></div><div class="chart-axis"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></article>
+            <article class="chart-card"><div class="card-heading"><div><p class="eyebrow">YOUR TASTE</p><h3>Genres explored</h3></div></div><div class="genre-chart" id="genre-chart"></div></article>
+            <article class="chart-card"><div class="card-heading"><div><p class="eyebrow">PACE</p><h3>Reading activity</h3></div></div><div class="activity-heatmap" id="heatmap"></div><div class="heatmap-labels"><span>Less</span><div class="heat-legend"><i></i><i></i><i></i><i></i><i></i></div><span>More</span></div></article>
+            <article class="chart-card"><div class="card-heading"><div><p class="eyebrow">FAVORITES</p><h3>Most-read authors</h3></div></div><ol class="ranked-list" id="authors-list"></ol></article>
+          </div>
+        </section>
+
+        <section class="view settings-view" data-page="settings">
+          <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="lede">Make Chapterly feel like yours.</p></div></div>
+          <form class="settings-card account-card" id="account-form"><div><p class="eyebrow">YOUR PROFILE</p><h2>Personal details</h2><p>These details belong to your private reading profile.</p></div><div class="account-fields"><label>Your name<input type="text" id="account-name" autocomplete="name" required /></label><label>Email address<input type="email" id="account-email" autocomplete="email" required /></label></div><button class="solid-button" type="submit">Save profile</button></form>
+          <form class="settings-card password-card" id="password-form"><div><p class="eyebrow">SECURITY</p><h2>Change password</h2><p>Your password is securely hashed and stays on this device.</p></div><div class="account-fields"><label>Current password<input type="password" id="current-password" autocomplete="current-password" required /></label><label>New password<input type="password" id="new-password" autocomplete="new-password" minlength="8" required /></label></div><button class="outline-button" type="submit">Update password</button></form>
+          <form class="settings-card" id="settings-form"><div><p class="eyebrow">READING GOAL</p><h2>Annual goal</h2><p>Set a gentle target for the books you want to finish this year.</p></div><label>Books to read in <span id="goal-year-label">2026</span><input type="number" id="goal-input" min="1" max="500" /></label><button class="solid-button" type="submit">Save goal</button></form>
+          <div class="settings-card theme-card"><div><p class="eyebrow">APPEARANCE</p><h2>Theme</h2><p>Choose how you’d like your library to look.</p></div><div class="theme-pills"><button type="button" data-theme="light">☼ Light</button><button type="button" data-theme="dark">◐ Dark</button></div></div>
+          <div class="settings-card data-card"><div><p class="eyebrow">YOUR DATA</p><h2>Local, by design</h2><p>Your library is saved in this browser. Export a copy anytime.</p></div><div class="data-actions"><button type="button" class="outline-button" id="export-data">Export library</button><button type="button" class="text-danger" id="signout-button">Sign out</button></div></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+
+    <dialog class="modal search-modal" id="search-modal">
+      <div class="modal-header"><div><p class="eyebrow">ADD TO YOUR LIBRARY</p><h2>Find your next book</h2></div><button class="close-button" data-close-modal="search-modal" type="button" aria-label="Close">×</button></div>
+      <div class="modal-search"><span>⌕</span><input id="book-search-input" type="search" autocomplete="off" placeholder="Search title, author, or ISBN" autofocus /><span class="search-shortcut">ESC</span></div>
+      <div class="search-hint" id="search-hint"><span class="sparkle">✦</span><div><strong>Search any real book</strong><p>We’ll bring in the cover, author, description, pages, and more.</p></div></div>
+      <div class="search-results" id="search-results"></div>
+      <div class="manual-entry"><span>Can’t find it?</span><button id="manual-entry-button" type="button">Add it manually →</button></div>
+    </dialog>
+
+    <dialog class="modal book-modal" id="book-modal">
+      <button class="close-button floating-close" data-close-modal="book-modal" type="button" aria-label="Close">×</button>
+      <div id="book-detail"></div>
+    </dialog>
+
+    <dialog class="modal progress-modal" id="progress-modal">
+      <div class="modal-header"><div><p class="eyebrow">READING PROGRESS</p><h2 id="progress-title">Update progress</h2></div><button class="close-button" data-close-modal="progress-modal" type="button" aria-label="Close">×</button></div>
+      <form id="progress-form"><label>Current page <div class="page-input"><input id="progress-input" type="number" min="0" required /><span id="page-total-label">pages</span></div></label><div class="preview-progress"><span id="progress-preview">0% complete</span><div class="progress-track"><i id="progress-preview-bar"></i></div></div><button class="solid-button wide" type="submit">Save progress</button></form>
+    </dialog>
+
+    <dialog class="modal review-modal" id="review-modal">
+      <div class="modal-header"><div><p class="eyebrow">YOUR TAKE</p><h2>Finish this book</h2></div><button class="close-button" data-close-modal="review-modal" type="button" aria-label="Close">×</button></div>
+      <form id="review-form"><div class="star-input" id="star-input"><input type="hidden" id="rating-input" value="0" /><button type="button" data-star="1">★</button><button type="button" data-star="2">★</button><button type="button" data-star="3">★</button><button type="button" data-star="4">★</button><button type="button" data-star="5">★</button><span>How was it?</span></div><label>Thoughts, favorite ideas, or a review <textarea id="review-input" rows="5" placeholder="What will stay with you?"></textarea></label><button class="solid-button wide" type="submit">Mark as read</button></form>
+    </dialog>
+
+    <dialog class="modal manual-modal" id="manual-modal">
+      <div class="modal-header"><div><p class="eyebrow">MANUAL ENTRY</p><h2>Add a book</h2></div><button class="close-button" data-close-modal="manual-modal" type="button" aria-label="Close">×</button></div>
+      <form id="manual-form" class="manual-form"><label>Title <input name="title" required /></label><label>Author <input name="author" required /></label><div><label>Pages <input name="pages" type="number" min="1" /></label><label>Genre <input name="genre" /></label></div><label>Cover image URL <input name="cover" type="url" placeholder="https://..." /></label><button class="solid-button wide" type="submit">Add to backlog</button></form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

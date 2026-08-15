@@ -1,0 +1,22 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.swp
+
+# Dependencies and build output (if added later)
+node_modules/
+dist/
+build/
+coverage/
+
+# Local test output
+playwright-report/
+test-results/
